@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Petition – Election Week Classes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --accent: #8b1a1a;
+    --gold: #c9943a;
+    --muted: #5a5a6e;
+    --border: #c8bea8;
+    --yes-color: #1a6b3a;
+    --no-color: #8b1a1a;
+    --yes-bg: #e8f5ee;
+    --no-bg: #faeaea;
+  }
+
+  body {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(201,148,58,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(139,26,26,0.05) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23f5f0e8'/%3E%3Ccircle cx='1' cy='1' r='0.4' fill='%23c8bea8' opacity='0.3'/%3E%3C/svg%3E");
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── Header ── */
+  .header-banner {
+    background: var(--ink);
+    padding: 10px 0;
+    text-align: center;
+    letter-spacing: 0.25em;
+    font-size: 0.65rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+  }
+
+  .petition-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .masthead {
+    text-align: center;
+    padding: 48px 0 12px;
+    border-bottom: 3px double var(--border);
+    margin-bottom: 8px;
+  }
+
+  .masthead-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .masthead h1 {
+    font-family: 'Playfair Display', 'Times New Roman', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .masthead .subtitle {
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    font-style: italic;
+  }
+
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.4rem;
+    padding: 14px 0;
+    letter-spacing: 0.5em;
+  }
+
+  /* ── Meta bar ── */
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  /* ── Petition body ── */
+  .petition-section {
+    margin-bottom: 32px;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .petition-body p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #2a2a3e;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .petition-body p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .indent { text-indent: 2em; }
+
+  .signoff {
+    margin-top: 24px;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* ── Live counter ── */
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    background: #4caf50;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .tally-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  .tally-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .tally-card {
+    text-align: center;
+    padding: 16px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .tally-card.yes-card { background: var(--yes-bg); border-color: #a8d5b8; }
+  .tally-card.no-card  { background: var(--no-bg);  border-color: #e0a0a0; }
+  .tally-card.total-card { background: #f0eeff; border-color: #c0b0e0; }
+
+  .tally-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .yes-card .tally-num { color: var(--yes-color); }
+  .no-card  .tally-num { color: var(--no-color); }
+  .total-card .tally-num { color: #4a3a8e; }
+
+  .tally-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    height: 10px;
+    background: #e8e0d0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-fill-yes {
+    height: 100%;
+    background: var(--yes-color);
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    border-radius: 10px 0 0 10px;
+    float: left;
+  }
+
+  .progress-fill-no {
+    height: 100%;
+    background: var(--no-color);
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    border-radius: 0 10px 10px 0;
+    float: right;
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Section breakdown */
+  .section-breakdown {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .sec-block {
+    font-size: 0.8rem;
+  }
+
+  .sec-block .sec-name {
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .mini-bar-wrap {
+    height: 6px;
+    background: #e8e0d0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+
+  .mini-bar {
+    height: 100%;
+    background: var(--yes-color);
+    border-radius: 6px;
+    transition: width 0.6s ease;
+  }
+
+  .sec-nums { color: var(--muted); font-size: 0.72rem; }
+
+  /* ── Vote form ── */
+  .vote-section {
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    padding: 32px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .vote-section::before {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    right: -3px; bottom: -3px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .vote-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .vote-section .vote-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-group label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .field-group input,
+  .field-group select {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--paper);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field-group input:focus,
+  .field-group select:focus {
+    border-color: var(--accent);
+  }
+
+  /* Vote buttons */
+  .vote-choice-wrap {
+    margin-bottom: 24px;
+  }
+
+  .vote-choice-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .vote-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .vote-btn {
+    padding: 18px 12px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vote-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .vote-btn.yes-btn::before { background: var(--yes-bg); }
+  .vote-btn.no-btn::before  { background: var(--no-bg); }
+
+  .vote-btn:hover::before { opacity: 1; }
+  .vote-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+  .vote-btn.yes-btn { color: var(--yes-color); }
+  .vote-btn.no-btn  { color: var(--no-color); }
+
+  .vote-btn.selected.yes-btn {
+    background: var(--yes-bg);
+    border-color: var(--yes-color);
+    border-width: 2.5px;
+  }
+
+  .vote-btn.selected.no-btn {
+    background: var(--no-bg);
+    border-color: var(--no-color);
+    border-width: 2.5px;
+  }
+
+  .vote-btn span { position: relative; }
+  .vote-icon { font-size: 1.5rem; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 4px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ── Success state ── */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 24px 0;
+  }
+
+  .success-msg .check-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+
+  .success-msg h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--yes-color);
+    margin-bottom: 8px;
+  }
+
+  .success-msg p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  /* ── Votes log ── */
+  .votes-log {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+
+  .log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .log-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .log-count {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  .log-table th {
+    text-align: left;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .log-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f0e8e0;
+    color: #3a3a50;
+    vertical-align: middle;
+  }
+
+  .log-table tr:last-child td { border-bottom: none; }
+
+  .vote-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .vote-pill.yes { background: var(--yes-bg); color: var(--yes-color); }
+  .vote-pill.no  { background: var(--no-bg);  color: var(--no-color); }
+
+  .no-votes { text-align: center; color: var(--muted); font-style: italic; padding: 20px 0; font-size: 0.85rem; }
+
+  /* ── Footer ── */
+  .footer-ornament {
+    text-align: center;
+    padding: 32px 0 0;
+    border-top: 3px double var(--border);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 540px) {
+    .form-row { grid-template-columns: 1fr; }
+    .tally-totals { grid-template-columns: 1fr 1fr; }
+    .tally-card.total-card { grid-column: span 2; }
+    .section-breakdown { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header-banner">B.Tech Department &nbsp;·&nbsp; Student Welfare Petition &nbsp;·&nbsp; Election Week 2025</div>
+
+
+<div class="petition-wrap">
+
+  <!-- Masthead -->
+  <div class="masthead">
+    <div class="masthead-eyebrow">Official Student Petition</div>
+    <h1>Request for Online / Cancelled Classes During Election Week</h1>
+    <div class="subtitle">B.Tech Section A & Section B &nbsp;·&nbsp; Mass Communication Department</div>
+  </div>
+
+  <div class="ornament">— ✦ —</div>
+
+  <div class="meta-bar">
+    <span>Date: <strong id="todayDate"></strong></span>
+    <span>To: HoD & Mentor, B.Tech Department</span>
+    <span>Status: <strong style="color:var(--yes-color)">Open for Voting</strong></span>
+  </div>
+
+  <!-- Petition Text -->
+  <div class="petition-section">
+    <div class="section-label">Petition</div>
+    <div class="petition-body">
+      <p class="indent">We, the students of <strong>B.Tech Section A and Section B</strong>, respectfully submit this petition to the Head of Department and our Mentor, requesting that classes scheduled during the upcoming election week be either <strong>cancelled or conducted online</strong>.</p>
+
+      <p class="indent">Given the significant disruptions to public transportation and general mobility anticipated during election week, attending in-person classes poses considerable logistical difficulty and safety concerns for students commuting from various parts of the city. Many students reside at distances that make reliable travel during this period uncertain.</p>
+
+      <p class="indent">The semester is of adequate duration, and the academic impact of a single week of alternative arrangements remains minimal. We are fully committed to our studies and assure the department that online classes or self-study during this period will not compromise our learning outcomes.</p>
+
+      <p>We therefore humbly request that the department consider one of the following:
+        <br>1. &nbsp;Cancellation of in-person classes during election week, or
+        <br>2. &nbsp;Transition to online mode of instruction for the said period.
+      </p>
+
+      <p class="indent">The votes recorded below represent the collective voice of B.Tech students in lieu of physical signatures, as obtaining the same is not feasible given that students are currently at home. Each entry reflects a student's voluntary, informed consent to this petition.</p>
+
+      <div class="signoff">
+        With respect and sincerity,<br>
+        B.Tech Students — Section A & Section B
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Counter -->
+  <div class="petition-section">
+    <div class="section-label">Live Vote Tally</div>
+
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      Updating in Real Time
+    </div>
+
+    <div class="tally-box">
+      <div class="tally-totals">
+        <div class="tally-card yes-card">
+          <div class="tally-num" id="yesCount">0</div>
+          <div class="tally-label">In Favour</div>
+        </div>
+        <div class="tally-card no-card">
+          <div class="tally-num" id="noCount">0</div>
+          <div class="tally-label">Against</div>
+        </div>
+        <div class="tally-card total-card">
+          <div class="tally-num" id="totalCount">0</div>
+          <div class="tally-label">Total Votes</div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill-yes" id="yesBar" style="width:0%"></div>
+        <div class="progress-fill-no" id="noBar" style="width:0%"></div>
+      </div>
+      <div class="progress-labels">
+        <span id="yesPct">0% in favour</span>
+        <span id="noPct">0% against</span>
+      </div>
+
+      <div class="section-breakdown">
+        <div class="sec-block">
+          <div class="sec-name">Section A</div>
+          <div class="mini-bar-wrap"><div class="mini-bar" id="secABar" style="width:0%"></div></div>
+          <div class="sec-nums" id="secANums">0 votes · 0% in favour</div>
+        </div>
+        <div class="sec-block">
+          <div class="sec-name">Section B</div>
+          <div class="mini-bar-wrap"><div class="mini-bar" id="secBBar" style="width:0%"></div></div>
+          <div class="sec-nums" id="secBNums">0 votes · 0% in favour</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vote Form -->
+  <div class="petition-section">
+    <div class="section-label">Cast Your Vote</div>
+
+    <div class="vote-section" id="voteFormWrap">
+      <h3>Register Your Response</h3>
+      <p class="vote-sub">Your vote is recorded once. Enter your details below — this replaces a physical signature.</p>
+
+      <div class="form-row">
+        <div class="field-group">
+          <label>Full Name</label>
+          <input type="text" id="voterName" placeholder="e.g. Priya Sharma" />
+        </div>
+        <div class="field-group">
+          <label>Roll Number</label>
+          <input type="text" id="voterRoll" placeholder="e.g. 22BT001" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field-group">
+          <label>Section</label>
+          <select id="voterSection">
+            <option value="">— Select Section —</option>
+            <option value="A">Section A</option>
+            <option value="B">Section B</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Year</label>
+          <select id="voterYear">
+            <option value="">— Select Year —</option>
+            <option value="1st">1st Year</option>
+            <option value="2nd">2nd Year</option>
+            <option value="3rd">3rd Year</option>
+            <option value="4th">4th Year</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="vote-choice-wrap">
+        <span class="vote-choice-label">Your Vote</span>
+        <div class="vote-btns">
+          <button class="vote-btn yes-btn" id="btnYes" onclick="selectVote('yes')">
+            <span class="vote-icon">✓</span>
+            <span>Yes, I Support<br><small style="font-size:0.65rem;font-family:'Source Serif 4',serif;font-weight:400;letter-spacing:0.05em">Online / Cancel Classes</small></span>
+          </button>
+          <button class="vote-btn no-btn" id="btnNo" onclick="selectVote('no')">
+            <span class="vote-icon">✗</span>
+            <span>No, I Prefer<br><small style="font-size:0.65rem;font-family:'Source Serif 4',serif;font-weight:400;letter-spacing:0.05em">Regular In-Person Classes</small></span>
+          </button>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitVote()" disabled>Record My Vote</button>
+
+      <div class="success-msg" id="successMsg">
+        <div class="check-icon">✦</div>
+        <h4>Vote Recorded</h4>
+        <p>Thank you. Your response has been added to the petition tally and will be visible to the HoD and Mentor.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Votes Log -->
+  <div class="petition-section">
+    <div class="section-label">Recorded Responses</div>
+    <div class="votes-log">
+      <div class="log-header">
+        <h4>Student Vote Register</h4>
+        <span class="log-count" id="logCount">0 entries</span>
+      </div>
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Roll No.</th>
+            <th>Section</th>
+            <th>Year</th>
+            <th>Vote</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="voteLogBody">
+          <tr><td colspan="7"><div class="no-votes">No votes cast yet — be the first to sign.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-ornament">
+    <p>This petition has been submitted in good faith by the students of B.Tech, Sec A &amp; B.</p>
+    <p style="margin-top:6px">The vote tally below represents collective student consent in lieu of physical signatures.</p>
+  </div>
+
+</div>
+
+<script>
+  // ═══════════════════════════════════════════════════════════
+  // 🔧 PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+  //    (Follow the setup steps in the yellow box above)
+  // ═══════════════════════════════════════════════════════════
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwZ1pgFqKgiAaAdVPVcexZIBY6vDvLvxiBd5NiJfMKFHrDJ1FRuE5z3k53E1RIyi7reEQ/exec';
+  // ═══════════════════════════════════════════════════════════
+
+  let votes = [];
+  let selectedVote = null;
+  let hasVoted = localStorage.getItem('petitionVoted') === 'true';
+
+  // Set date
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-IN', {
+    day: 'numeric', month: 'long', year: 'numeric'
+  });
+
+  // ── Fetch votes from Google Sheet on load ──
+  async function fetchVotes() {
+    if (SHEET_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      // Demo mode: use localStorage
+      votes = JSON.parse(localStorage.getItem('petitionVotes') || '[]');
+      updateTally();
+      updateLog();
+      return;
+    }
+    try {
+      const res = await fetch(SHEET_URL + '?action=get');
+      const data = await res.json();
+      votes = data.votes || [];
+      updateTally();
+      updateLog();
+    } catch(e) {
+      console.warn('Could not fetch from sheet, using local cache');
+      votes = JSON.parse(localStorage.getItem('petitionVotes') || '[]');
+      updateTally();
+      updateLog();
+    }
+  }
+
+  // Auto-refresh tally every 15 seconds
+  fetchVotes();
+  setInterval(fetchVotes, 15000);
+
+  function selectVote(val) {
+    selectedVote = val;
+    document.getElementById('btnYes').classList.toggle('selected', val === 'yes');
+    document.getElementById('btnNo').classList.toggle('selected', val === 'no');
+    validateForm();
+  }
+
+  function validateForm() {
+    const name    = document.getElementById('voterName').value.trim();
+    const roll    = document.getElementById('voterRoll').value.trim();
+    const section = document.getElementById('voterSection').value;
+    const year    = document.getElementById('voterYear').value;
+    const btn     = document.getElementById('submitBtn');
+    btn.disabled  = !(name && roll && section && year && selectedVote);
+  }
+
+  ['voterName','voterRoll','voterSection','voterYear'].forEach(id => {
+    document.getElementById(id).addEventListener('input', validateForm);
+    document.getElementById(id).addEventListener('change', validateForm);
+  });
+
+  async function submitVote() {
+    const name    = document.getElementById('voterName').value.trim();
+    const roll    = document.getElementById('voterRoll').value.trim();
+    const section = document.getElementById('voterSection').value;
+    const year    = document.getElementById('voterYear').value;
+
+    // Prevent duplicate roll numbers
+    if (votes.find(v => v.roll.toLowerCase() === roll.toLowerCase())) {
+      alert('A vote with this roll number has already been recorded.');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Recording…';
+    btn.disabled = true;
+
+    const entry = {
+      name, roll, section, year,
+      vote: selectedVote,
+      time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+      date: new Date().toLocaleDateString('en-IN')
+    };
+
+    // Send to Google Sheet
+    if (SHEET_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      try {
+        await fetch(SHEET_URL + '?action=add', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry)
+        });
+      } catch(e) {
+        console.warn('Sheet write failed, saving locally');
+      }
+    }
+
+    // Always save locally too as backup
+    const localVotes = JSON.parse(localStorage.getItem('petitionVotes') || '[]');
+    localVotes.push(entry);
+    localStorage.setItem('petitionVotes', JSON.stringify(localVotes));
+    localStorage.setItem('petitionVoted', 'true');
+    hasVoted = true;
+
+    votes.push(entry);
+
+    // Hide form, show success
+    document.getElementById('voteFormWrap').querySelectorAll('.form-row').forEach(r => r.style.display = 'none');
+    document.getElementById('voteFormWrap').querySelector('.vote-choice-wrap').style.display = 'none';
+    document.getElementById('submitBtn').style.display = 'none';
+    document.getElementById('voteFormWrap').querySelector('h3').style.display = 'none';
+    document.getElementById('voteFormWrap').querySelector('.vote-sub').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+
+    updateTally();
+    updateLog();
+  }
+
+  function updateTally() {
+    const yes = votes.filter(v => v.vote === 'yes').length;
+    const no  = votes.filter(v => v.vote === 'no').length;
+    const total = yes + no;
+
+    document.getElementById('yesCount').textContent   = yes;
+    document.getElementById('noCount').textContent    = no;
+    document.getElementById('totalCount').textContent = total;
+
+    const yesPct = total ? Math.round(yes / total * 100) : 0;
+    const noPct  = total ? Math.round(no  / total * 100) : 0;
+
+    document.getElementById('yesBar').style.width = yesPct + '%';
+    document.getElementById('noBar').style.width  = noPct  + '%';
+    document.getElementById('yesPct').textContent = yesPct + '% in favour';
+    document.getElementById('noPct').textContent  = noPct  + '% against';
+
+    ['A','B'].forEach(sec => {
+      const sv    = votes.filter(v => v.section === sec);
+      const svYes = sv.filter(v => v.vote === 'yes').length;
+      const svPct = sv.length ? Math.round(svYes / sv.length * 100) : 0;
+      const id    = 'sec' + sec;
+      document.getElementById(id + 'Bar').style.width = svPct + '%';
+      document.getElementById(id + 'Nums').textContent = sv.length + ' votes · ' + svPct + '% in favour';
+    });
+  }
+
+  function updateLog() {
+    const tbody = document.getElementById('voteLogBody');
+    document.getElementById('logCount').textContent = votes.length + ' entr' + (votes.length === 1 ? 'y' : 'ies');
+
+    if (!votes.length) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="no-votes">No votes cast yet — be the first to sign.</div></td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = [...votes].reverse().map((v, i) => `
+      <tr>
+        <td style="color:var(--muted)">${votes.length - i}</td>
+        <td><strong>${escHtml(v.name)}</strong></td>
+        <td style="font-family:monospace;font-size:0.8rem">${escHtml(v.roll)}</td>
+        <td>Sec ${escHtml(v.section)}</td>
+        <td>${escHtml(v.year)}</td>
+        <td><span class="vote-pill ${v.vote}">${v.vote === 'yes' ? 'In Favour' : 'Against'}</span></td>
+        <td style="color:var(--muted)">${escHtml(v.time)}</td>
+      </tr>`).join('');
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  if (hasVoted) {
+    document.getElementById('voterName').disabled = true;
+    document.getElementById('voterRoll').disabled = true;
+    document.getElementById('voterSection').disabled = true;
+    document.getElementById('voterYear').disabled = true;
+    document.getElementById('btnYes').disabled = true;
+    document.getElementById('btnNo').disabled = true;
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelectorAll('.form-row, .vote-choice-wrap').forEach(el => el.style.display = 'none');
+    document.getElementById('submitBtn').style.display = 'none';
+    document.getElementById('voteFormWrap').querySelector('h3').textContent = 'Vote Already Recorded';
+    document.getElementById('voteFormWrap').querySelector('.vote-sub').style.display = 'none';
+  }
+</script>
+</body>
+</html>
